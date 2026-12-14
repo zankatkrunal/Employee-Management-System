@@ -1,0 +1,713 @@
+/* ==================================
+   1. Global CSS
+================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==================================
+   2. Sidebar
+================================== */
+
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #0f172a;
+    color: white;
+    padding: 25px 15px;
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 40px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.nav-link {
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    background-color: #334155;
+    color: white;
+}
+
+.nav-link.active {
+    background-color: #2563eb;
+    color: white;
+}
+
+
+/* ==================================
+   3. Main Content
+================================== */
+
+.main-content {
+    margin-left: 240px;
+    padding: 25px;
+}
+
+section {
+    margin-bottom: 30px;
+    scroll-margin-top: 20px;
+}
+
+section h2 {
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+
+/* ==================================
+   4. Header
+================================== */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 28px;
+    color: #0f172a;
+}
+
+.header p {
+    color: #64748b;
+    margin-top: 5px;
+}
+
+#themeBtn {
+    background-color: #0f172a;
+    color: white;
+    white-space: nowrap;
+}
+
+
+/* ==================================
+   5. Dashboard Cards
+================================== */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    border-top: 4px solid #2563eb;
+    box-shadow: 0 4px 12px #0000000d;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    font-size: 15px;
+    color: #64748b;
+    margin-bottom: 12px;
+}
+
+.card p {
+    font-size: 26px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.card:nth-child(1) {
+    border-top-color: #2563eb;
+    color: #2563eb;
+}
+
+.card:nth-child(2) {
+    border-top-color: #0891b2;
+    color: #0891b2;
+}
+
+.card:nth-child(3) {
+    border-top-color: #16a34a;
+    color: #16a34a;
+}
+
+.card:nth-child(4) {
+    border-top-color: #d97706;
+    color: #d97706;
+}
+
+
+/* ==================================
+   6. Employee Form Section
+================================== */
+
+#formSection {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px #0000000d;
+}
+
+#employeeForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+
+/* ==================================
+   7. Input and Select
+================================== */
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: white;
+    color: #1e293b;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus,
+select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px #2563eb15;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+
+/* ==================================
+   8. Validation
+================================== */
+
+.error {
+    color: #dc2626;
+    font-size: 12px;
+    margin-top: 5px;
+    min-height: 18px;
+}
+
+.invalid {
+    border-color: #dc2626 !important;
+}
+
+.valid {
+    border-color: #16a34a !important;
+}
+
+
+/* ==================================
+   9. Buttons
+================================== */
+
+button {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.form-buttons {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#submitBtn {
+    background-color: #2563eb;
+}
+
+#resetBtn {
+    background-color: #64748b;
+}
+
+#cancelBtn {
+    background-color: #dc2626;
+}
+
+/* Toast Notification System */
+
+#message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 350px;
+    max-width: calc(100vw - 40px);
+    padding: 16px 20px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    z-index: 9999;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    display: none;
+}
+/* ===========================
+   DataTables Styling
+=========================== */
+
+.dt-container {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+
+/* Entries Dropdown */
+
+.dt-length select {
+    padding: 7px 12px;
+    margin-right: 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+/* Table Information */
+
+.dt-info {
+    padding-top: 15px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+/* Pagination */
+
+.dt-paging {
+    margin-top: 10px;
+}
+
+
+/* Pagination Buttons */
+
+.dt-container .dt-paging .dt-paging-button {
+    padding: 7px 12px;
+    margin: 3px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+/* Table Header */
+
+#employeeTable thead th {
+    white-space: nowrap;
+}
+
+
+/* Dark Mode */
+
+body.dark-mode .dt-container {
+    color: #e2e8f0;
+}
+
+body.dark-mode .dt-info {
+    color: #cbd5e1;
+}
+
+body.dark-mode .dt-length select {
+    background-color: #1e293b;
+    color: white;
+    border-color: #475569;
+}
+
+body.dark-mode .dt-container .dt-paging .dt-paging-button {
+    color: #e2e8f0 !important;
+}
+
+/* Success Notification */
+
+#message.success {
+    background-color: #16a34a;
+    color: white;
+    border-left: 5px solid #14532d;
+}
+
+
+/* Error Notification */
+
+#message.error-message {
+    background-color: #dc2626;
+    color: white;
+    border-left: 5px solid #991b1b;
+}
+
+#importBtn {
+    background-color: #16a34a;
+}
+
+.editBtn {
+    background-color: #d97706;
+    margin: 3px;
+}
+
+.deleteBtn {
+    background-color: #dc2626;
+    margin: 3px;
+}
+
+
+/* ==================================
+   10. Success and Error Messages
+================================== */
+
+#message {
+    margin-top: 15px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+#message:empty {
+    display: none;
+}
+
+.success {
+    background-color: #dcfce7;
+    color: #166534;
+    padding: 12px;
+}
+
+.error-message {
+    background-color: #fee2e2;
+    color: #991b1b;
+    padding: 12px;
+}
+
+
+/* ==================================
+   11. Employee Section
+================================== */
+
+#employeeSection {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px #0000000d;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    margin-bottom: 0;
+}
+
+
+/* ==================================
+   12. Search and Filter
+================================== */
+
+.filters {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+#search {
+    flex: 2;
+    min-width: 0;
+}
+
+#filterDepartment {
+    flex: 1;
+    min-width: 0;
+}
+
+#employeeCount {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+#loading {
+    color: #2563eb;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+
+/* ==================================
+   13. Employee Table
+================================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#employeeTable {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+#employeeTable th {
+    background-color: #2563eb;
+    color: white;
+    padding: 14px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+#employeeTable td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#employeeTable tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+#employeeTable tbody tr:hover {
+    background-color: #eff6ff;
+}
+
+#employeeTable td:last-child {
+    white-space: nowrap;
+}
+
+#emptyMessage {
+    text-align: center;
+    color: #64748b;
+    padding: 25px;
+}
+
+
+/* ==================================
+   14. Footer
+================================== */
+
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+    padding: 20px;
+}
+
+
+/* ==================================
+   15. Dark Mode
+================================== */
+
+body.dark-mode {
+    background-color: #0f172a;
+    color: #f1f5f9;
+}
+
+.dark-mode .sidebar {
+    background-color: #020617;
+}
+
+.dark-mode .header h1 {
+    color: #f1f5f9;
+}
+
+.dark-mode .card,
+.dark-mode #formSection,
+.dark-mode #employeeSection {
+    background-color: #1e293b;
+}
+
+.dark-mode input,
+.dark-mode select {
+    background-color: #334155;
+    border-color: #475569;
+    color: white;
+}
+
+.dark-mode .header p,
+.dark-mode .card h3,
+.dark-mode #employeeCount,
+.dark-mode #emptyMessage,
+.dark-mode footer {
+    color: #cbd5e1;
+}
+
+.dark-mode #themeBtn {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.dark-mode #employeeTable td {
+    border-bottom-color: #475569;
+}
+
+.dark-mode #employeeTable tbody tr:nth-child(even) {
+    background-color: #273449;
+}
+
+.dark-mode #employeeTable tbody tr:hover {
+    background-color: #334155;
+}
+
+.dark-mode .error {
+    color: #fca5a5;
+}
+
+
+/* ==================================
+   16. Responsive Design
+================================== */
+
+@media (max-width: 1200px) {
+
+    .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 15px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    #employeeForm {
+        grid-template-columns: 1fr;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .section-header {
+        flex-wrap: wrap;
+    }
+
+    #formSection,
+    #employeeSection {
+        padding: 15px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .form-buttons button {
+        width: 100%;
+    }
+
+    .nav-link {
+        font-size: 13px;
+        padding: 10px;
+    }
+
+}

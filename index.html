@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    
+     <!-- DataTables CSS -->
+
+    <link rel="stylesheet"
+        href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css">
+
+    <!-- Custom CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+    <title>Employee Management System</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+     <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <h2>EmployeeHub</h2>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active"> Dashboard </a>
+            <a href="#employeeSection" class="nav-link">Employees</a>
+            <a href="#formSection" class="nav-link">Add Employee</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="header">
+            <div>
+                <h1>Employee Management System</h1>
+                <p>Welcome to Admin Dashboard</p>
+            </div>
+            <button type="button" id="themeBtn">Dark Mode</button>
+        </header>
+
+        <!-- Dashboard Section -->
+        <section id="dashboard">
+            <h2>Dashboard Overview</h2>
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3>Total Employees</h3>
+                    <p id="totalEmployees">0</p>
+                </div>
+                <div class="card">
+                    <h3>Total Departments</h3>
+                    <p id="totalDepartments">0</p>
+                </div>
+                <div class="card">
+                    <h3>Total Salary</h3>
+                    <p id="totalSalary">₹0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Average Salary</h3>
+                    <p id="averageSalary">₹0</p>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Employee Form Section -->
+        <section id="formSection">
+            <h2 id="formTitle">Add Employee</h2>
+            <form id="employeeForm" novalidate>
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter Employee Name">
+                    <span class="error" id="nameError"></span>
+                </div>
+                <div class="form-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input type="email" id="email" placeholder="Enter Email">
+                    <span class="error" id="emailError"></span>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="mobile">Mobile Number</label>
+                    <input type="tel" id="mobile" placeholder="Enter Mobile Number">
+                    <span class="error" id="mobileError"></span>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <select id="department">
+                        <option value="">Select Department</option>
+                        <option value="Development">Development</option>
+
+                        <option value="Design"> Design </option>
+
+                        <option value="HR"> HR </option>
+
+                        <option value="Marketing"> Marketing </option>
+
+                        <option value="Sales"> Sales </option>
+                    </select>
+                    <span class="error" id="departmentError"></span>
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="designation">Designation</label>
+                    <input type="text" id="designation" placeholder="Enter Designation">
+                    <span class="error" id="designationError"></span>
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="salary">Monthly Salary</label>
+                    <input type="number" id="salary" min="1" step="0.01" placeholder="Enter Salary">
+                    <span class="error" id="salaryError"></span>
+                </div>
+
+
+                <div class="form-buttons">
+                    <button type="submit" id="submitBtn"> Add Employee </button>
+                    <button type="reset" id="resetBtn"> Reset </button>
+                    <button type="button" id="cancelBtn" hidden> Cancel</button>
+                </div>
+            </form>
+            <p id="message" role="status"></p>
+        </section>
+
+        <!-- Employee Details Section -->
+        <section id="employeeSection">
+            <div class="section-header">
+                <h2>Employee Details</h2>
+                <button type="button" id="importBtn"> Import API Data </button>
+            </div>
+
+            <!-- Search and Filter -->
+
+            <div class="filters">
+
+                <input type="search" id="search" aria-label="Search employees" placeholder="Search Employee...">
+
+                <select id="filterDepartment" aria-label="Filter by department">
+
+                    <option value="all">All Departments</option>
+
+                    <option value="Development">Development</option>
+
+                    <option value="Design"> Design </option>
+
+                    <option value="HR"> HR</option>
+
+                    <option value="Marketing"> Marketing</option>
+                    <option value="Sales"> Sales </option>
+                </select>
+            </div>
+
+
+            <p id="employeeCount">
+                Showing 0 Employees
+            </p>
+
+            <p id="loading" hidden>Loading...</p>
+
+            <!-- Employee Table -->
+            <div class="table-wrapper">
+                <table id="employeeTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Mobile</th>
+                            <th>Department</th>
+                            <th>Designation</th>
+                            <th>Salary</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="employeeList"></tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage">No employees added</p>
+
+        </section>
+
+        <footer>
+            <p>
+                EmployeeHub | Developed by Krunal Zankat
+            </p>
+        </footer>
+
+    </main>
+    <!-- jQuery CDN -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+
+    <!-- DataTables CDN -->
+
+    <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
